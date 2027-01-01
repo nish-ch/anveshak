@@ -1,0 +1,16 @@
+{% assign title = page.title | default: "अन्वेषक" | escape %}
+{% assign description = page.description | default: page.excerpt | default: "Blog, posts and repos by Nishant Mandal." | strip_html | strip_newlines | truncate: 160 | escape %}
+{% assign cover = "/content/cover.png" %}
+{% if page.collection == "posts" %}{% assign cover = "/content/covers/" | append: page.slug | append: ".png" %}{% endif %}
+{% assign image = page.image | default: cover | absolute_url %}
+
+<meta name="description" content="{{ description }}">
+<meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="अन्वेषक">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">

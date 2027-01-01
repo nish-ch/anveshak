@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}अन्वेषक</title>
+  <link rel="icon" type="image/png" href="{{ '/content/favicon.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% include meta.html %}
+
+  {% if site.data.atproto %}
+    <link rel="site.standard.publication" href="{{ site.data.atproto.publication }}">
+  {% endif %}
+  {% assign doc = site.data.atproto.docs[page.url] %}
+  {% if doc %}
+    <link rel="site.standard.document" href="{{ doc }}">
+  {% endif %}
+</head>
+
+<body>
+  {% assign home = '/' | relative_url %}
+  <nav>
+    <a href="{{ home }}#blog" aria-current="true">Blog</a>
+    <a href="{{ home }}#post">Posts</a>
+    <a href="{{ home }}#repo">Repos</a>
+    <a href="{{ home }}#about">About</a>
+  </nav>
+
+  <main>
+    {% if page.collection == "posts" %}
+      <a class="back" href="{{ home }}">← Back</a>
+      <article class="card post">
+        <h1>{{ page.title | escape }}</h1>
+        <small>{{ page.date | date: "%-d %b %Y" }}</small>
+        {{ content }}
+      </article>
+    {% else %}
+      {{ content }}
+    {% endif %}
+  </main>
+</body>
+</html>

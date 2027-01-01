@@ -1,0 +1,6 @@
+_site/
+.jekyll-cache/
+_data/atproto.json
+.well-known/
+content/covers/
+content/cover.png

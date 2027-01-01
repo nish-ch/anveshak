@@ -1,0 +1,7 @@
+url: https://nish.ch
+permalink: /blog/:title/
+include: [".well-known"]
+exclude: [publish.mjs, covers.py]
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: page}
